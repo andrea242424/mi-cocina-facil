@@ -1,17 +1,1 @@
-{
-  "name": "Mi Cocina Fácil",
-  "short_name": "Mi Cocina",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#fffaf6",
-  "theme_color": "#ff6b8a",
-  "description": "Organiza menús, recetas y compras.",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
-}
+{"name": "Mi Cocina Fácil", "short_name": "Mi Cocina", "start_url": "./", "display": "standalone", "background_color": "#fffaf6", "theme_color": "#ff6b8a", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]}
