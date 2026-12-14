@@ -1,0 +1,11 @@
+MI COCINA FÁCIL — primera versión
+
+Esta es una PWA (aplicación web instalable), no un APK nativo.
+Para instalarla en Xiaomi:
+1. Publica el contenido de esta carpeta en un hosting HTTPS (por ejemplo, GitHub Pages o Netlify).
+2. Abre la dirección HTTPS en Chrome desde el Xiaomi.
+3. Pulsa el menú ⋮ y elige «Instalar aplicación» o «Añadir a pantalla de inicio».
+4. Confirma. Se abrirá en una ventana propia como una app.
+
+Los datos se guardan en el almacenamiento local del navegador de ese dispositivo.
+No borres los datos del sitio si quieres conservar tus listas y menús.

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ff6b8a"><meta name="description" content="Tu ayudante alegre para organizar comidas, recetas y compras.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Mi Cocina Fácil</title>
+<style>
+:root{--pink:#ff6b8a;--orange:#ffad5c;--yellow:#ffe17a;--mint:#83d9bd;--blue:#8dc9ff;--ink:#34334a;--muted:#77758a;--paper:#fffaf6;--card:#fff;--line:#f2e7e2}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#fff1ed,#f2f8ff 55%,#f4fff8);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);padding-bottom:84px}
+header{padding:22px 18px 16px;background:linear-gradient(120deg,#ff718e,#ffad70);color:white;border-radius:0 0 28px 28px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:850;font-size:23px;letter-spacing:-.7px}.sub{opacity:.94;font-size:13px;margin-top:3px}.date{font-size:12px;background:#ffffff35;padding:8px 11px;border-radius:20px}
+main{max-width:760px;margin:auto;padding:16px}.hello{font-size:20px;font-weight:800;margin:5px 2px 3px}.hint{font-size:13px;color:var(--muted);margin:0 2px 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{border:0;border-radius:20px;padding:15px;text-align:left;min-height:112px;box-shadow:0 5px 16px #45405b0d;color:var(--ink);background:white;cursor:pointer}.tile .emoji{font-size:27px}.tile b{display:block;margin-top:8px;font-size:15px}.tile small{color:var(--muted);font-size:11px}
+.panel{background:white;border-radius:20px;padding:16px;margin:14px 0;box-shadow:0 5px 18px #45405b0b}.panel h2{font-size:17px;margin:0 0 12px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.pill{font-size:11px;border-radius:20px;padding:6px 10px;background:#fff0f2;color:#db4d70}
+nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));border-top:1px solid var(--line);z-index:5}
+nav button{border:0;background:none;color:#858196;font-size:10px;display:grid;justify-items:center;gap:3px;min-width:55px}nav button span{font-size:21px}nav button.active{color:#ed5577;font-weight:800}
+button.primary{background:var(--pink);color:white;border:0;border-radius:13px;padding:11px 14px;font-weight:750;cursor:pointer}
+button.soft{background:#fff0f2;color:#d94f70;border:0;border-radius:12px;padding:9px 12px;font-weight:700}
+input,select{width:100%;border:1px solid var(--line);background:#fffdfc;border-radius:12px;padding:11px;font:inherit;color:var(--ink);margin:5px 0 10px}
+label{font-size:12px;font-weight:700;color:var(--muted)}.item{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #f5eeee}.item:last-child{border:0}.item input[type=checkbox]{width:19px;height:19px;margin:0;accent-color:var(--pink)}.item .done{text-decoration:line-through;color:#aaa}
+.meal{background:#fff8e9;border-radius:14px;padding:11px;margin:8px 0}.meal b{font-size:13px}.meal p{margin:4px 0 0;font-size:13px;color:#686579}
+.recipe{border:1px solid var(--line);border-radius:15px;padding:12px;margin:9px 0}.recipe h3{margin:0 0 5px;font-size:15px}.recipe p{font-size:12px;color:var(--muted);margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.empty{color:var(--muted);font-size:13px;padding:8px 0}
+footer{text-align:center;color:#aaa;font-size:10px;padding:18px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}main{padding:22px}}
+</style></head>
+<body>
+<header><div class="top"><div><div class="brand">🍓 Mi Cocina Fácil</div><div class="sub">Menos estrés, más rico y en familia</div></div><div class="date" id="today"></div></div></header>
+<main id="app"></main>
+<nav>
+<button data-page="home" class="active"><span>🏡</span>Inicio</button>
+<button data-page="menu"><span>🗓️</span>Menú</button>
+<button data-page="recipes"><span>🥗</span>Recetas</button>
+<button data-page="shopping"><span>🛒</span>Compras</button>
+<button data-page="pantry"><span>🧺</span>Despensa</button>
+</nav>
+<script>
+const $=s=>document.querySelector(s);
+const today=new Date();$('#today').textContent=today.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'});
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let page='home';
+let menu=load('menu',{'Lunes':['Lentejas con verduras','Tortilla de patatas'],'Martes':['Pasta con tomate y queso','Carne salteada con arroz'],'Miércoles':['Arroz con pollo','Crema de zanahoria'],'Jueves':['Garbanzos guisados','Hamburguesas caseras'],'Viernes':['Pasta al horno','Tortilla y ensalada'],'Sábado':['Empanadas caseras','Pollo al horno con patatas'],'Domingo':['Carne guisada','Pizza casera']});
+let shopping=load('shopping',['Leche','Huevos','Pan','Fruta de temporada','Verduras','Yogures','Queso','Pasta','Arroz','Legumbres']);
+let pantry=load('pantry',['Arroz','Pasta','Huevos','Harina 00','Patatas','Cebollas','Zanahorias','Legumbres en lata','Leche','Queso']);
+let budget=load('budget',150);
+const recipes=[
+['Lentejas rápidas','30 min','Lentejas, cebolla, zanahoria, patata','Sofríe cebolla y zanahoria. Añade patata, lentejas y agua; cocina hasta que esté tierno.'],
+['Tortilla de patatas','25 min','Huevos, patatas, cebolla, aceite','Cocina las patatas y la cebolla a fuego medio. Mezcla con huevo y cuaja por ambos lados.'],
+['Pasta cremosa con queso','20 min','Pasta, leche, queso, pimienta','Cuece la pasta. Calienta leche con queso, mezcla y ajusta la textura con agua de cocción.'],
+['Arroz con pollo','30 min','Arroz, pollo, zanahoria, cebolla','Dora el pollo, añade verduras y arroz. Incorpora agua o caldo y cocina hasta que el arroz esté listo.'],
+['Garbanzos guisados','20 min','Garbanzos cocidos, cebolla, tomate, zanahoria','Sofríe las verduras, añade tomate y garbanzos enjuagados. Cocina 10 minutos.'],
+['Hamburguesas caseras','20 min','Carne picada, huevo, pan rallado','Mezcla, forma hamburguesas y cocina completamente en sartén. Acompaña con patatas o ensalada.'],
+['Crema de zanahoria','25 min','Zanahorias, patata, puerro, leche','Cuece las verduras hasta ablandar. Tritura con un poco de leche y ajusta sal.']
+];
+function setPage(p){page=p;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>setPage(b.dataset.page));
+function render(){
+let a=$('#app');
+if(page==='home'){a.innerHTML=`<div class="hello">¡Hola! ¿Qué cocinamos hoy? ☀️</div><p class="hint">Tu pequeño centro de mando para la cocina.</p>
+<div class="grid">
+<button class="tile" onclick="setPage('menu')" style="background:#fff0f2"><span class="emoji">🗓️</span><b>Menú semanal</b><small>Planifica sin pensar cada día</small></button>
+<button class="tile" onclick="setPage('shopping')" style="background:#fff5df"><span class="emoji">🛒</span><b>Lista de compras</b><small>Marca lo que ya tienes</small></button>
+<button class="tile" onclick="setPage('pantry')" style="background:#eafff6"><span class="emoji">🧺</span><b>Mi despensa</b><small>Controla tus ingredientes</small></button>
+<button class="tile" onclick="setPage('recipes')" style="background:#eef7ff"><span class="emoji">🥘</span><b>Ideas para cocinar</b><small>Recetas fáciles y rápidas</small></button>
+<button class="tile" onclick="setPage('budget')" style="background:#fff0e6"><span class="emoji">💶</span><b>Presupuesto</b><small>Cuida los gastos de comida</small></button>
+<button class="tile" onclick="setPage('prep')" style="background:#f5efff"><span class="emoji">⏱️</span><b>Preparar por adelantado</b><small>Gana tiempo entre semana</small></button>
+</div><section class="panel"><div class="row"><h2>🍽️ Hoy en tu menú</h2><span class="pill">${today.toLocaleDateString('es-ES',{weekday:'long'})}</span></div>${(menu[dayName()]||['Añade tus platos en Menú']).map(x=>`<div class="meal"><b>${esc(x)}</b></div>`).join('')}</section>
+<section class="panel"><h2>💡 Un truquito para hoy</h2><p style="font-size:13px;color:#77758a;margin:0">Si ya estás cocinando arroz o verduras, prepara una ración extra para aprovecharla mañana. ¡Pequeños pasos cuentan!</p></section>`;
+}
+if(page==='menu'){a.innerHTML=`<h2>🗓️ Tu menú semanal</h2><p class="hint">Cambia los platos según lo que tengas en casa.</p>${Object.entries(menu).map(([d,arr])=>`<section class="panel"><div class="row"><h2>${d}</h2><span class="pill">Almuerzo / cena</span></div>${arr.map((v,i)=>`<div class="item"><span style="flex:1">${esc(v)}</span><button class="soft" onclick="editMeal('${d}',${i})">Editar</button></div>`).join('')}<button class="soft" onclick="addMeal('${d}')">＋ Añadir plato</button></section>`).join('')}<button class="primary" onclick="makeShopping()">Crear lista desde el menú</button>`}
+if(page==='recipes'){a.innerHTML=`<h2>🥗 Recetas fáciles</h2><p class="hint">Ideas sencillas con ingredientes cotidianos y sin pescado.</p><input id="searchRecipe" placeholder="Buscar receta o ingrediente…" oninput="filterRecipes()"><div id="recipeList">${recipeHTML(recipes)}</div>`}
+if(page==='shopping'){a.innerHTML=`<div class="row"><h2>🛒 Lista de compras</h2><span class="pill">${shopping.filter(x=>!x.done).length} pendientes</span></div><div class="panel"><label>Agregar producto</label><div class="row"><input id="newShop" placeholder="Ej. tomates" style="margin:5px 0"><button class="primary" onclick="addShop()">Añadir</button></div>${shopping.map((x,i)=>`<div class="item"><input type="checkbox" ${x.done?'checked':''} onchange="toggleShop(${i})"><span class="${x.done?'done':''}" style="flex:1">${esc(x.name||x)}</span><button class="soft" onclick="delShop(${i})">✕</button></div>`).join('')}<button class="soft" onclick="clearDone()">Quitar marcados</button></div>`}
+if(page==='pantry'){a.innerHTML=`<h2>🧺 Mi despensa</h2><p class="hint">Anota lo que tienes para aprovecharlo antes de comprar.</p><div class="panel"><div class="row"><input id="newPantry" placeholder="Añadir ingrediente"><button class="primary" onclick="addPantry()">Añadir</button></div>${pantry.map((x,i)=>`<div class="item"><span style="flex:1">🥫 ${esc(x)}</span><button class="soft" onclick="delPantry(${i})">Quitar</button></div>`).join('')}</div>`}
+if(page==='budget'){a.innerHTML=`<h2>💶 Presupuesto de alimentación</h2><section class="panel"><p style="font-size:13px;color:#77758a">Tu objetivo semanal</p><div style="font-size:34px;font-weight:850;color:#ed5b7c">€${Number(budget).toFixed(2)}</div><label>Presupuesto semanal (€)</label><input id="budgetInput" type="number" min="0" value="${budget}"><button class="primary" onclick="saveBudget()">Guardar presupuesto</button></section><p class="hint">Puedes ajustar esta cantidad cuando cambien tus necesidades.</p>`}
+if(page==='prep'){a.innerHTML=`<h2>⏱️ Preparar por adelantado</h2><p class="hint">Una pequeña sesión de preparación puede salvarte varios días.</p><section class="panel"><h2>Tu lista de preparación</h2>${['Lavar y cortar zanahorias y cebollas','Cocer una tanda de legumbres o revisar las conservas','Preparar una salsa de tomate casera','Dejar porciones de carne listas y refrigerar o congelar','Cocer arroz o patatas para reutilizar en otra comida','Revisar el menú y descongelar lo necesario'].map((x,i)=>`<div class="item"><input type="checkbox" onchange="this.nextElementSibling.classList.toggle('done')"><span>${x}</span></div>`).join('')}</section><section class="panel"><b>Consejo de conservación</b><p style="font-size:12px;color:#77758a">Enfría pronto las preparaciones, guárdalas tapadas en la nevera y consume las sobras refrigeradas en un plazo seguro. Congela lo que no vayas a usar pronto.</p></section>`}
+}
+function dayName(){return ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'][today.getDay()]}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function recipeHTML(list){return list.map(r=>`<div class="recipe"><h3>${r[0]}</h3><p>⏱️ ${r[1]} · 🧾 ${r[2]}</p><p>${r[3]}</p></div>`).join('')}
+function filterRecipes(){let q=$('#searchRecipe').value.toLowerCase();$('#recipeList').innerHTML=recipeHTML(recipes.filter(r=>r.join(' ').toLowerCase().includes(q)))}
+function editMeal(d,i){let v=prompt('¿Qué plato quieres poner?',menu[d][i]);if(v!==null&&v.trim()){menu[d][i]=v.trim();save('menu',menu);render()}}
+function addMeal(d){let v=prompt('Nuevo plato para '+d);if(v&&v.trim()){menu[d].push(v.trim());save('menu',menu);render()}}
+function addShop(){let v=$('#newShop').value.trim();if(v){shopping.push({name:v,done:false});save('shopping',shopping);render()}}
+function toggleShop(i){if(typeof shopping[i]==='string')shopping[i]={name:shopping[i],done:true};else shopping[i].done=!shopping[i].done;save('shopping',shopping);render()}
+function delShop(i){shopping.splice(i,1);save('shopping',shopping);render()}
+function clearDone(){shopping=shopping.filter(x=>!x.done);save('shopping',shopping);render()}
+function addPantry(){let v=$('#newPantry').value.trim();if(v){pantry.push(v);save('pantry',pantry);render()}}
+function delPantry(i){pantry.splice(i,1);save('pantry',pantry);render()}
+function saveBudget(){budget=Math.max(0,Number($('#budgetInput').value)||0);save('budget',budget);render()}
+function makeShopping(){let ingredients=['Cebollas','Zanahorias','Patatas','Huevos','Pasta','Arroz','Legumbres','Carne o pollo','Tomate','Fruta y verdura'];let have=pantry.map(x=>x.toLowerCase());shopping=ingredients.filter(x=>!have.some(h=>h.includes(x.toLowerCase())||x.toLowerCase().includes(h))).map(name=>({name,done:false}));save('shopping',shopping);setPage('shopping')}
+render();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
