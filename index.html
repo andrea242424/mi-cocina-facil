@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#fff0f5"><link rel="manifest" href="manifest.webmanifest">
 <title>Mi Cocina Fácil</title>
 <style>
-:root{--pink:#ff78a9;--rose:#ffe0eb;--peach:#fff0df;--mint:#dff6e9;--lav:#eee7ff;--ink:#463746;--muted:#806f7d;--white:#fff}
+:root{--pink:#ff78a9;--rose:#ffe0eb;--peach:#fff0df;--mint:#dff6e9;--lav:#eee7ff;--ink:#463746;--muted:#806f7d}
 *{box-sizing:border-box}body{margin:0;background:#fff8fb;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
 header{padding:22px 18px 16px;background:linear-gradient(135deg,#ffe1ed,#fff0d9);border-radius:0 0 28px 28px}
 h1{font-size:25px;margin:0}header p{margin:5px 0 0;color:#745c6b}
@@ -16,63 +16,63 @@ main{padding:8px 14px 40px;max-width:760px;margin:auto}.panel{background:white;b
 h2{font-size:20px;margin:2px 0 12px}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tile{border-radius:18px;padding:15px;background:var(--peach);min-height:90px}.tile:nth-child(2){background:var(--mint)}.tile:nth-child(3){background:var(--lav)}.tile:nth-child(4){background:var(--rose)}
 input,select,textarea{width:100%;padding:12px;border:1px solid #ead8e1;border-radius:12px;font:inherit;background:#fff;color:var(--ink);margin:5px 0 10px}
-label{font-size:13px;font-weight:650;display:block}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.product{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #f2e8ed}.product:last-child{border:0}.product.done .pname{text-decoration:line-through;opacity:.5}.product input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--pink)}.smallbtn{border:0;border-radius:10px;background:#f8edf2;padding:8px 10px;color:#6b5262}
+label{font-size:13px;font-weight:650;display:block}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.product{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #f2e8ed}
+.product.done .pname{text-decoration:line-through;opacity:.5}.product input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--pink)}
+.smallbtn{border:0;border-radius:10px;background:#f8edf2;padding:8px 10px;color:#6b5262}
 .hidden{display:none!important}.pill{display:inline-block;border-radius:99px;background:#f8edf2;padding:4px 9px;font-size:12px}.stats{display:flex;gap:8px}.stats div{flex:1;background:#fff3f7;border-radius:14px;padding:10px}.stats strong{font-size:19px;display:block}
-.meal{padding:9px 0;border-bottom:1px solid #f2e8ed}.meal:last-child{border:0}.meal b{display:block;font-size:13px;color:#9b617d}
+.meal{padding:9px 0;border-bottom:1px solid #f2e8ed}.meal b{display:block;font-size:13px;color:#9b617d}
 footer{text-align:center;color:#a38b9a;font-size:12px;padding:20px}
-</style>
-</head>
+.ingredient-row{display:grid;grid-template-columns:1.5fr .8fr .9fr auto;gap:6px;align-items:center}.ingredient-row input,.ingredient-row select{min-width:0}
+.recipe-card{border:1px solid #f1e2e9;border-radius:16px;padding:14px;margin:12px 0;background:#fffdfd}
+@media(max-width:420px){.ingredient-row{grid-template-columns:1fr 1fr}.ingredient-row input:first-child{grid-column:span 2}}
+</style></head>
 <body>
 <header><h1>🍓 Mi Cocina Fácil</h1><p>Menos vueltas, más comidas ricas en familia 💗</p></header>
 <nav id="nav">
 <button data-tab="inicio" class="active">🏡 Inicio</button><button data-tab="menu">📅 Menú</button><button data-tab="compra">🛒 Compra</button><button data-tab="recetas">🍳 Recetas</button><button data-tab="despensa">🧺 Despensa</button><button data-tab="presupuesto">💶 Presupuesto</button><button data-tab="preparar">🥕 Preparar</button>
-</nav>
-<main>
-<section id="inicio" class="tab">
-<div class="panel"><h2>¡Hola! ¿Qué cocinamos hoy?</h2><p>Organiza tus comidas, compra con cabeza y aprovecha lo que ya tienes.</p><div class="grid">
+</nav><main>
+<section id="inicio" class="tab"><div class="panel"><h2>¡Hola! ¿Qué cocinamos hoy?</h2><p>Organiza tus comidas, compra con cabeza y aprovecha lo que ya tienes.</p><div class="grid">
 <div class="tile" onclick="showTab('menu')">📅<br><b>Menú semanal</b><div class="muted">Desayuno, almuerzo, merienda y cena</div></div>
 <div class="tile" onclick="showTab('compra')">🛒<br><b>Lista de compra</b><div class="muted">Cantidades y supermercados</div></div>
 <div class="tile" onclick="showTab('despensa')">🧺<br><b>Mi despensa</b><div class="muted">Lo que tienes en casa</div></div>
-<div class="tile" onclick="showTab('presupuesto')">💶<br><b>Presupuesto</b><div class="muted">Control de gastos</div></div>
-</div></div>
-<div class="panel"><h2>✨ Tu semana</h2><div class="stats"><div><strong id="homeCount">0</strong><span class="muted">productos en compra</span></div><div><strong id="homeSpent">0 €</strong><span class="muted">gastados</span></div><div><strong>150 €</strong><span class="muted">objetivo semanal</span></div></div></div>
-</section>
+<div class="tile" onclick="showTab('presupuesto')">💶<br><b>Presupuesto</b><div class="muted">Control de gastos</div></div></div></div>
+<div class="panel"><h2>✨ Tu semana</h2><div class="stats"><div><strong id="homeCount">0</strong><span class="muted">productos en compra</span></div><div><strong id="homeSpent">0 €</strong><span class="muted">gastados</span></div><div><strong>150 €</strong><span class="muted">objetivo semanal</span></div></div></div></section>
 <section id="menu" class="tab hidden"><div class="panel"><h2>📅 Menú semanal</h2><p class="muted">Puedes editar cada comida. Se guarda automáticamente en este teléfono.</p><div id="menuList"></div></div></section>
-<section id="compra" class="tab hidden">
-<div class="panel"><h2>🛒 Mi lista de compra</h2><p class="muted">Añade cantidad, unidad, tienda y precio. Marca cada producto al comprarlo.</p>
-<form id="productForm">
-<label>Producto</label><input id="pname" placeholder="Ej. Huevos" required>
-<div class="row"><div><label>Cantidad</label><input id="pqty" type="number" min="0" step="any" placeholder="Ej. 24"></div><div><label>Unidad</label><select id="punit"><option>unidades</option><option>kg</option><option>g</option><option>litros</option><option>ml</option><option>paquetes</option><option>botes</option><option>cajas</option></select></div></div>
-<div class="row"><div><label>Supermercado</label><select id="pstore"><option>Por decidir</option><option>Eurospin</option><option>Lidl</option><option>Conad</option></select></div><div><label>Precio estimado (€)</label><input id="pprice" type="number" min="0" step=".01" placeholder="0,00"></div></div>
-<button class="btn primary" type="submit">＋ Añadir producto</button></form></div>
-<div class="panel"><div class="stats"><div><strong id="itemCount">0</strong><span class="muted">productos</span></div><div><strong id="estimate">0,00 €</strong><span class="muted">estimado</span></div><div><strong id="purchased">0</strong><span class="muted">comprados</span></div></div><p class="muted">Filtrar por supermercado</p><select id="storeFilter"><option>Todos</option><option>Eurospin</option><option>Lidl</option><option>Conad</option><option>Por decidir</option></select><div id="products"></div><button class="smallbtn" id="clearBought">Eliminar productos comprados</button></div>
-</section>
-<section id="recetas" class="tab hidden"><div class="panel"><h2>🍳 Recetas fáciles</h2><div id="recipes"></div></div></section>
-<section id="despensa" class="tab hidden"><div class="panel"><h2>🧺 Mi despensa</h2><p class="muted">Registra lo que tienes. Al marcar una receta como preparada, descontaré sus ingredientes automáticamente.</p><label>Producto</label><input id="pantryName" placeholder="Ej. Arroz"><div class="row"><div><label>Cantidad disponible</label><input id="pantryQty" type="number" min="0" step="any" placeholder="Ej. 2"></div><div><label>Unidad</label><select id="pantryUnit"><option>kg</option><option>g</option><option>unidades</option><option>litros</option><option>ml</option><option>botes</option></select></div></div><div class="row"><div><label>Avisarme cuando quede</label><input id="pantryMin" type="number" min="0" step="any" placeholder="Ej. 0.5"></div><div><label>Unidad del mínimo</label><select id="pantryMinUnit"><option>kg</option><option>g</option><option>unidades</option><option>litros</option><option>ml</option><option>botes</option></select></div></div><button class="btn primary" id="addPantry">＋ Añadir a despensa</button><div id="pantryList"></div><div id="lowStock"></div></div></section>
+<section id="compra" class="tab hidden"><div class="panel"><h2>🛒 Mi lista de compra</h2><p class="muted">Añade cantidad, unidad, tienda y precio. Marca cada producto al comprarlo.</p>
+<form id="productForm"><label>Producto</label><input id="pname" placeholder="Ej. Huevos" required><div class="row"><div><label>Cantidad</label><input id="pqty" type="number" min="0" step="any" placeholder="Ej. 24"></div><div><label>Unidad</label><select id="punit"><option>unidades</option><option>kg</option><option>g</option><option>litros</option><option>ml</option><option>paquetes</option><option>botes</option><option>cajas</option></select></div></div>
+<div class="row"><div><label>Supermercado</label><select id="pstore"><option>Por decidir</option><option>Eurospin</option><option>Lidl</option><option>Conad</option></select></div><div><label>Precio estimado (€)</label><input id="pprice" type="number" min="0" step=".01" placeholder="0,00"></div></div><button class="btn primary" type="submit">＋ Añadir producto</button></form></div>
+<div class="panel"><div class="stats"><div><strong id="itemCount">0</strong><span class="muted">productos</span></div><div><strong id="estimate">0,00 €</strong><span class="muted">estimado</span></div><div><strong id="purchased">0</strong><span class="muted">comprados</span></div></div><p class="muted">Filtrar por supermercado</p><select id="storeFilter"><option>Todos</option><option>Eurospin</option><option>Lidl</option><option>Conad</option><option>Por decidir</option></select><div id="products"></div><button class="smallbtn" id="clearBought">Eliminar productos comprados</button></div></section>
+<section id="recetas" class="tab hidden">
+<div class="panel"><h2>🍳 Mis recetas</h2><p class="muted">Crea tus propias recetas. Al marcarlas como preparadas, se descuentan los ingredientes de tu despensa.</p><button class="btn primary" id="openRecipeForm">＋ Añadir receta</button>
+<form id="recipeForm" class="panel hidden"><h2 id="recipeFormTitle">Nueva receta</h2><label>Nombre de la receta</label><input id="recipeName" placeholder="Ej. Arroz con verduras" required>
+<div class="row"><div><label>Personas</label><input id="recipeServings" type="number" min="1" value="4"></div><div><label>Categoría</label><select id="recipeCategory"><option>Almuerzo</option><option>Cena</option><option>Desayuno</option><option>Merienda</option><option>Postre</option></select></div></div>
+<label>Ingredientes y cantidades</label><p class="muted">Añade cada ingrediente por separado.</p><div id="ingredientRows"></div><button type="button" class="smallbtn" id="addIngredient">＋ Añadir ingrediente</button>
+<label>Preparación</label><textarea id="recipeSteps" rows="4" placeholder="Escribe los pasos de preparación..." required></textarea>
+<div class="row"><button class="btn primary" type="submit">💾 Guardar receta</button><button type="button" class="smallbtn" id="cancelRecipe">Cancelar</button></div></form></div>
+<div class="panel"><div id="recipes"></div></div></section>
+<section id="despensa" class="tab hidden"><div class="panel"><h2>🧺 Mi despensa</h2><p class="muted">Registra lo que tienes. Al marcar una receta como preparada, descontaré sus ingredientes automáticamente.</p><label>Producto</label><input id="pantryName" placeholder="Ej. Arroz"><div class="row"><div><label>Cantidad disponible</label><input id="pantryQty" type="number" min="0" step="any" placeholder="Ej. 2"></div><div><label>Unidad</label><select id="pantryUnit"><option>kg</option><option>g</option><option>unidades</option><option>litros</option><option>ml</option><option>botes</option></select></div></div>
+<div class="row"><div><label>Avisarme cuando quede</label><input id="pantryMin" type="number" min="0" step="any" placeholder="Ej. 0.5"></div><div><label>Unidad del mínimo</label><select id="pantryMinUnit"><option>kg</option><option>g</option><option>unidades</option><option>litros</option><option>ml</option><option>botes</option></select></div></div><button class="btn primary" id="addPantry">＋ Añadir a despensa</button><div id="pantryList"></div><div id="lowStock"></div></div></section>
 <section id="presupuesto" class="tab hidden"><div class="panel"><h2>💶 Presupuesto semanal</h2><label>Objetivo semanal (€)</label><input id="budget" type="number" value="150"><label>Gasto realizado (€)</label><input id="spent" type="number" min="0" step=".01" placeholder="Introduce lo que has pagado"><p id="budgetStatus"></p><button class="btn primary" id="saveBudget">Guardar presupuesto</button></div></section>
 <section id="preparar" class="tab hidden"><div class="panel"><h2>🥕 Preparación adelantada</h2><p class="muted">Marca lo que ya dejaste preparado.</p><div id="prepList"></div></div></section>
 </main><footer>Mi Cocina Fácil · Tus datos se guardan en este dispositivo 💗</footer>
 <script>
-const $=id=>document.getElementById(id);
-const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('mcf3_'+k))??d}catch{return d}};
-const put=(k,v)=>localStorage.setItem('mcf3_'+k,JSON.stringify(v));
-let products=get('products',[]), pantry=get('pantry',[]).map(p=>typeof p==='string'?{name:p,qty:0,unit:'unidades',min:0,minUnit:'unidades'}:p), budget=get('budget',150), spent=get('spent',0);
-let prepared=get('prepared',{}), deductionHistory=get('deductionHistory',{});
-const days=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
-const slots=['Desayuno','Almuerzo','Merienda','Cena'];
-const starter=[
-['Tostadas con huevo','Arroz con pollo','Yogur y fruta','Tortilla de patatas'],
-['Avena con banana','Pasta con carne','Pan con queso','Crema de verduras'],
-['Pan con queso','Lentejas con arroz','Yogur y galletas','Sándwich caliente'],
-['Tortitas caseras','Pollo al horno con patatas','Fruta y yogur','Ensalada de arroz y huevo'],
-['Huevos revueltos','Pasta con verduras','Banana y leche','Arepas rellenas'],
-['Tostadas con mermelada','Albóndigas con arroz','Tortitas y fruta','Pizza casera'],
-['Huevos y tostadas','Pollo guisado con patatas','Yogur y fruta','Crema de verduras y sándwich']];
+const $=id=>document.getElementById(id), get=(k,d)=>{try{return JSON.parse(localStorage.getItem('mcf3_'+k))??d}catch{return d}}, put=(k,v)=>localStorage.setItem('mcf3_'+k,JSON.stringify(v));
+let products=get('products',[]),pantry=get('pantry',[]).map(p=>typeof p==='string'?{name:p,qty:0,unit:'unidades',min:0,minUnit:'unidades'}:p),budget=get('budget',150),spent=get('spent',0);
+let prepared=get('prepared',{}),deductionHistory=get('deductionHistory',{}),customRecipes=get('customRecipes',[]);
+const days=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'],slots=['Desayuno','Almuerzo','Merienda','Cena'];
+const starter=[['Tostadas con huevo','Arroz con pollo','Yogur y fruta','Tortilla de patatas'],['Avena con banana','Pasta con carne','Pan con queso','Crema de verduras'],['Pan con queso','Lentejas con arroz','Yogur y galletas','Sándwich caliente'],['Tortitas caseras','Pollo al horno con patatas','Fruta y yogur','Ensalada de arroz y huevo'],['Huevos revueltos','Pasta con verduras','Banana y leche','Arepas rellenas'],['Tostadas con mermelada','Albóndigas con arroz','Tortitas y fruta','Pizza casera'],['Huevos y tostadas','Pollo guisado con patatas','Yogur y fruta','Crema de verduras y sándwich']];
 let menu=get('menu',starter);
+const recipes=[
+{id:'tortilla',name:'Tortilla de patatas',category:'Cena',servings:4,items:[['Patatas',.5,'kg'],['Huevos',3,'unidades'],['Cebolla',.1,'kg']],steps:'Corta y cocina las patatas y cebolla. Mezcla con huevo batido y cuaja en sartén.'},
+{id:'lentejas',name:'Lentejas rápidas',category:'Almuerzo',servings:4,items:[['Lentejas',.25,'kg'],['Zanahoria',.15,'kg'],['Cebolla',.1,'kg'],['Arroz',.15,'kg']],steps:'Sofríe verduras, añade lentejas y agua. Cocina hasta tiernas y sirve con arroz.'},
+{id:'pollo',name:'Pollo al horno',category:'Almuerzo',servings:4,items:[['Pollo',.6,'kg'],['Patatas',.5,'kg'],['Zanahoria',.15,'kg']],steps:'Coloca todo en una bandeja, condimenta y hornea hasta que esté bien cocido.'},
+{id:'pasta',name:'Pasta con carne',category:'Almuerzo',servings:4,items:[['Pasta',.3,'kg'],['Carne picada',.25,'kg'],['Tomate',.2,'kg'],['Cebolla',.1,'kg']],steps:'Sofríe cebolla y carne, añade tomate y cocina. Sirve con pasta cocida.'}
+];
+function allRecipes(){return [...recipes,...customRecipes]}
 function showTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));renderAll()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-function renderMenu(){$('menuList').innerHTML=menu.map((m,i)=>`<div class="panel"><b>${days[i]}</b>${slots.map((s,j)=>`<div class="meal"><b>${s}</b><input value="${esc(m[j])}" data-day="${i}" data-slot="${j}"></div>`).join('')}</div>`).join('');$('menuList').querySelectorAll('input').forEach(x=>x.onchange=()=>{menu[+x.dataset.day][+x.dataset.slot]=x.value;put('menu',menu)})}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('productForm').onsubmit=e=>{e.preventDefault();products.push({id:Date.now()+Math.random(),name:$('pname').value.trim(),qty:$('pqty').value,unit:$('punit').value,store:$('pstore').value,price:$('pprice').value,done:false});put('products',products);e.target.reset();renderProducts()};
 $('storeFilter').onchange=renderProducts;
 function renderProducts(){let filter=$('storeFilter').value,shown=products.filter(p=>filter==='Todos'||p.store===filter);$('products').innerHTML=shown.length?shown.map(p=>`<div class="product ${p.done?'done':''}"><input type="checkbox" ${p.done?'checked':''} data-check="${p.id}"><div><div class="pname"><b>${esc(p.name)}</b></div><div class="muted">${esc(p.qty||'—')} ${esc(p.unit)} · ${esc(p.store)} · ${p.price?Number(p.price).toFixed(2)+' €':'sin precio'}</div></div><button class="smallbtn" data-del="${p.id}">✕</button></div>`).join(''):'<p class="muted">Todavía no hay productos en esta lista.</p>';
@@ -82,33 +82,36 @@ $('itemCount').textContent=products.length;$('estimate').textContent=products.re
 $('clearBought').onclick=()=>{products=products.filter(p=>!p.done);put('products',products);renderProducts()};
 $('addPantry').onclick=()=>{let name=$('pantryName').value.trim(),qty=Number($('pantryQty').value),unit=$('pantryUnit').value,min=Number($('pantryMin').value)||0,minUnit=$('pantryMinUnit').value;if(!name||!$('pantryQty').value){alert('Escribe el producto y la cantidad disponible.');return}let old=pantry.find(p=>norm(p.name)===norm(name)&&p.unit===unit);if(old){old.qty+=qty;old.min=min;old.minUnit=minUnit}else pantry.push({name,qty,unit,min,minUnit});put('pantry',pantry);$('pantryName').value='';$('pantryQty').value='';$('pantryMin').value='';renderPantry()};
 function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()}
-function renderPantry(){
-$('pantryList').innerHTML=pantry.map((p,i)=>`<div class="product"><div><b>🧺 ${esc(p.name)}</b><div class="muted">${Number(p.qty).toLocaleString('es-ES')} ${esc(p.unit)} disponibles · aviso: ${Number(p.min||0)} ${esc(p.minUnit||p.unit)}</div></div><div class="row"><button class="smallbtn" data-use="${i}">− Usar</button><button class="smallbtn" data-rm="${i}">✕</button></div></div>`).join('')||'<p class="muted">Tu despensa está vacía. Añade cantidades para controlar las existencias.</p>';
+function renderPantry(){$('pantryList').innerHTML=pantry.map((p,i)=>`<div class="product"><div><b>🧺 ${esc(p.name)}</b><div class="muted">${Number(p.qty).toLocaleString('es-ES')} ${esc(p.unit)} disponibles · aviso: ${Number(p.min||0)} ${esc(p.minUnit||p.unit)}</div></div><div class="row"><button class="smallbtn" data-use="${i}">− Usar</button><button class="smallbtn" data-rm="${i}">✕</button></div></div>`).join('')||'<p class="muted">Tu despensa está vacía. Añade cantidades para controlar las existencias.</p>';
 $('pantryList').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{pantry.splice(+b.dataset.rm,1);put('pantry',pantry);renderPantry()});
 $('pantryList').querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>{let p=pantry[+b.dataset.use],v=prompt(`¿Cuánto ${p.name} has usado? (${p.unit})`,'1');if(v===null)return;let n=Number(v);if(!Number.isFinite(n)||n<=0)return alert('Introduce una cantidad válida.');p.qty=Math.max(0,p.qty-n);put('pantry',pantry);renderPantry()});
-let low=pantry.filter(p=>Number(p.qty)<=Number(p.min||0));
-$('lowStock').innerHTML=low.length?'<div class="panel"><b>⚠️ Para reponer</b><p class="muted">Estos productos están en el mínimo o por debajo.</p>'+low.map(p=>`<div class="product"><span>${esc(p.name)} · ${p.qty} ${esc(p.unit)}</span><button class="smallbtn" data-restock="${esc(p.name)}">＋ A compra</button></div>`).join('')+'</div>':'';
-$('lowStock').querySelectorAll('[data-restock]').forEach(b=>b.onclick=()=>{let p=pantry.find(x=>x.name===b.dataset.restock);products.push({id:Date.now()+Math.random(),name:p.name,qty:'',unit:p.unit,store:'Por decidir',price:'',done:false});put('products',products);renderProducts();alert('Añadido a la lista de compra.')})
-}
-$('budget').value=budget;$('spent').value=spent;
-$('saveBudget').onclick=()=>{budget=Number($('budget').value)||150;spent=Number($('spent').value)||0;put('budget',budget);put('spent',spent);renderBudget();renderProducts()};
-function renderBudget(){let left=budget-spent;$('budgetStatus').textContent=`Has gastado ${spent.toFixed(2)} €. ${left>=0?'Te quedan '+left.toFixed(2)+' €':'Has superado el presupuesto por '+Math.abs(left).toFixed(2)+' €'}.`}
-const recipes=[
-{id:'tortilla',name:'Tortilla de patatas',items:[['Patatas',0.5,'kg'],['Huevos',3,'unidades'],['Cebolla',0.1,'kg']],steps:'Corta y cocina las patatas y cebolla. Mezcla con huevo batido y cuaja en sartén.'},
-{id:'lentejas',name:'Lentejas rápidas',items:[['Lentejas',0.25,'kg'],['Zanahoria',0.15,'kg'],['Cebolla',0.1,'kg'],['Arroz',0.15,'kg']],steps:'Sofríe verduras, añade lentejas y agua. Cocina hasta tiernas y sirve con arroz.'},
-{id:'pollo',name:'Pollo al horno',items:[['Pollo',0.6,'kg'],['Patatas',0.5,'kg'],['Zanahoria',0.15,'kg']],steps:'Coloca todo en una bandeja, condimenta y hornea hasta que esté bien cocido.'},
-{id:'pasta',name:'Pasta con carne',items:[['Pasta',0.3,'kg'],['Carne picada',0.25,'kg'],['Tomate',0.2,'kg'],['Cebolla',0.1,'kg']],steps:'Sofríe cebolla y carne, añade tomate y cocina. Sirve con pasta cocida.'}
-];
+let low=pantry.filter(p=>Number(p.qty)<=Number(p.min||0));$('lowStock').innerHTML=low.length?'<div class="panel"><b>⚠️ Para reponer</b><p class="muted">Estos productos están en el mínimo o por debajo.</p>'+low.map(p=>`<div class="product"><span>${esc(p.name)} · ${p.qty} ${esc(p.unit)}</span><button class="smallbtn" data-restock="${esc(p.name)}">＋ A compra</button></div>`).join('')+'</div>':'';
+$('lowStock').querySelectorAll('[data-restock]').forEach(b=>b.onclick=()=>{let p=pantry.find(x=>x.name===b.dataset.restock);products.push({id:Date.now()+Math.random(),name:p.name,qty:'',unit:p.unit,store:'Por decidir',price:'',done:false});put('products',products);renderProducts();alert('Añadido a la lista de compra.')})}
 function convertQty(q,from,to){if(from===to)return q;for(const [a,b,k] of [['kg','g',1000],['litros','ml',1000]]){if(from===a&&to===b)return q*k;if(from===b&&to===a)return q/k}return null}
 function findStock(name,unit){return pantry.find(p=>norm(p.name)===norm(name)&&convertQty(1,unit,p.unit)!==null)}
-function renderRecipes(){$('recipes').innerHTML=recipes.map(r=>`<div class="panel"><b>${r.name}</b><p class="muted">Cantidades para una preparación familiar:</p><ul>${r.items.map(it=>`<li>${it[1]} ${it[2]} de ${it[0]}</li>`).join('')}</ul><p>${r.steps}</p><button class="btn ${prepared[r.id]?'':'primary'}" data-cook="${r.id}">${prepared[r.id]?'✅ Preparada':'🍳 Marcar preparada'}</button>${prepared[r.id]?` <button class="smallbtn" data-undo="${r.id}">↶ Deshacer</button>`:''}</div>`).join('');$('recipes').querySelectorAll('[data-cook]').forEach(b=>b.onclick=()=>cookRecipe(b.dataset.cook));$('recipes').querySelectorAll('[data-undo]').forEach(b=>b.onclick=()=>undoRecipe(b.dataset.undo))}
-function cookRecipe(id){let r=recipes.find(x=>x.id===id);if(prepared[id])return;let missing=[];for(let [name,q,u] of r.items){let p=findStock(name,u);if(!p||p.qty+1e-9<convertQty(q,u,p.unit))missing.push(name)}
-if(missing.length&&!confirm('No hay cantidad suficiente registrada para: '+missing.join(', ')+'. ¿Quieres marcar la receta igualmente? Se descontará solo lo que esté registrado y nunca quedará stock negativo.'))return;
+function renderRecipes(){$('recipes').innerHTML=allRecipes().map(r=>`<div class="recipe-card"><b>${esc(r.name)}</b> <span class="pill">${esc(r.category||'Receta')}</span><p class="muted">Para ${r.servings||4} personas</p><b>Ingredientes</b><ul>${r.items.map(it=>`<li>${esc(it[1])} ${esc(it[2])} de ${esc(it[0])}</li>`).join('')}</ul><b>Preparación</b><p>${esc(r.steps)}</p><button class="btn ${prepared[r.id]?'':'primary'}" data-cook="${esc(r.id)}">${prepared[r.id]?'✅ Preparada':'🍳 Marcar preparada'}</button>${prepared[r.id]?` <button class="smallbtn" data-undo="${esc(r.id)}">↶ Deshacer</button>`:''}${String(r.id).startsWith('custom_')?` <button class="smallbtn" data-edit="${esc(r.id)}">✏️ Editar</button> <button class="smallbtn" data-delete="${esc(r.id)}">🗑️ Eliminar</button>`:''}</div>`).join('')||'<p class="muted">Todavía no hay recetas.</p>';
+$('recipes').querySelectorAll('[data-cook]').forEach(b=>b.onclick=()=>cookRecipe(b.dataset.cook));$('recipes').querySelectorAll('[data-undo]').forEach(b=>b.onclick=()=>undoRecipe(b.dataset.undo));
+$('recipes').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editRecipe(b.dataset.edit));$('recipes').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteRecipe(b.dataset.delete))}
+function cookRecipe(id){let r=allRecipes().find(x=>x.id===id);if(!r||prepared[id])return;let missing=[];for(let [name,q,u] of r.items){let p=findStock(name,u);if(!p||p.qty+1e-9<convertQty(q,u,p.unit))missing.push(name)}
+if(missing.length&&!confirm('No hay cantidad suficiente registrada para: '+missing.join(', ')+'. ¿Quieres marcar la receta igualmente? Se descontará solo lo que esté registrado.'))return;
 let changes=[];for(let [name,q,u] of r.items){let p=findStock(name,u);if(p){let take=convertQty(q,u,p.unit),actual=Math.min(p.qty,take);changes.push({name:p.name,qty:actual,unit:p.unit});p.qty=Math.max(0,p.qty-actual)}}
 deductionHistory[id]=changes;prepared[id]=true;put('pantry',pantry);put('prepared',prepared);put('deductionHistory',deductionHistory);renderAll();alert('¡Receta marcada! He actualizado las cantidades de tu despensa.')}
 function undoRecipe(id){if(!prepared[id])return;for(let c of (deductionHistory[id]||[])){let p=pantry.find(x=>norm(x.name)===norm(c.name)&&x.unit===c.unit);if(p)p.qty+=c.qty}delete prepared[id];delete deductionHistory[id];put('pantry',pantry);put('prepared',prepared);put('deductionHistory',deductionHistory);renderAll()}
+let editingId=null;
+function ingredientRow(item=['', '', 'kg']){let wrap=document.createElement('div');wrap.className='ingredient-row';wrap.innerHTML=`<input class="ing-name" placeholder="Ingrediente" value="${esc(item[0])}"><input class="ing-qty" type="number" min="0" step="any" placeholder="Cantidad" value="${esc(item[1])}"><select class="ing-unit"><option ${item[2]==='kg'?'selected':''}>kg</option><option ${item[2]==='g'?'selected':''}>g</option><option ${item[2]==='unidades'?'selected':''}>unidades</option><option ${item[2]==='litros'?'selected':''}>litros</option><option ${item[2]==='ml'?'selected':''}>ml</option><option ${item[2]==='botes'?'selected':''}>botes</option><option ${item[2]==='cucharadas'?'selected':''}>cucharadas</option></select><button type="button" class="smallbtn remove-ing">✕</button>`;wrap.querySelector('.remove-ing').onclick=()=>wrap.remove();$('ingredientRows').appendChild(wrap)}
+function resetRecipeForm(){editingId=null;$('recipeForm').reset();$('recipeServings').value=4;$('ingredientRows').innerHTML='';ingredientRow();$('recipeFormTitle').textContent='Nueva receta';$('recipeForm').classList.add('hidden')}
+$('openRecipeForm').onclick=()=>{resetRecipeForm();$('recipeForm').classList.remove('hidden');$('recipeName').focus()};
+$('addIngredient').onclick=()=>ingredientRow();
+$('cancelRecipe').onclick=resetRecipeForm;
+$('recipeForm').onsubmit=e=>{e.preventDefault();let items=[...$('ingredientRows').querySelectorAll('.ingredient-row')].map(r=>[r.querySelector('.ing-name').value.trim(),Number(r.querySelector('.ing-qty').value),r.querySelector('.ing-unit').value]).filter(x=>x[0]&&x[1]>0);if(!items.length){alert('Añade al menos un ingrediente con cantidad.');return}
+let data={id:editingId||'custom_'+Date.now(),name:$('recipeName').value.trim(),servings:Number($('recipeServings').value)||4,category:$('recipeCategory').value,items,steps:$('recipeSteps').value.trim()};if(editingId){let i=customRecipes.findIndex(r=>r.id===editingId);if(i>=0)customRecipes[i]=data}else customRecipes.push(data);put('customRecipes',customRecipes);resetRecipeForm();renderRecipes();alert('¡Receta guardada! 💗')};
+function editRecipe(id){let r=customRecipes.find(x=>x.id===id);if(!r)return;if(prepared[id]){alert('Deshaz primero el estado Preparada antes de editar.');return}editingId=id;$('recipeName').value=r.name;$('recipeServings').value=r.servings||4;$('recipeCategory').value=r.category||'Almuerzo';$('recipeSteps').value=r.steps;$('ingredientRows').innerHTML='';r.items.forEach(ingredientRow);$('recipeFormTitle').textContent='Editar receta';$('recipeForm').classList.remove('hidden');$('recipeForm').scrollIntoView({behavior:'smooth'})}
+function deleteRecipe(id){if(!confirm('¿Eliminar esta receta?'))return;customRecipes=customRecipes.filter(r=>r.id!==id);put('customRecipes',customRecipes);renderRecipes()}
+$('budget').value=budget;$('spent').value=spent;$('saveBudget').onclick=()=>{budget=Number($('budget').value)||150;spent=Number($('spent').value)||0;put('budget',budget);put('spent',spent);renderBudget();renderProducts()};
+function renderBudget(){let left=budget-spent;$('budgetStatus').textContent=`Has gastado ${spent.toFixed(2)} €. ${left>=0?'Te quedan '+left.toFixed(2)+' €':'Has superado el presupuesto por '+Math.abs(left).toFixed(2)+' €'}.`}
 const prep=['Cocer arroz para usar en dos comidas','Cocinar lentejas y guardar porciones','Lavar y cortar verduras','Cocinar pollo extra para las arepas','Revisar nevera y despensa'];
 function renderPrep(){$('prepList').innerHTML=prep.map((p,i)=>`<div class="product"><label><input type="checkbox" style="width:auto" data-prep="${i}"> ${p}</label></div>`).join('')}
+function renderMenu(){$('menuList').innerHTML=menu.map((m,i)=>`<div class="panel"><b>${days[i]}</b>${slots.map((s,j)=>`<div class="meal"><b>${s}</b><input value="${esc(m[j])}" data-day="${i}" data-slot="${j}"></div>`).join('')}</div>`).join('');$('menuList').querySelectorAll('input').forEach(x=>x.onchange=()=>{menu[+x.dataset.day][+x.dataset.slot]=x.value;put('menu',menu)})}
 function renderAll(){renderMenu();renderProducts();renderPantry();renderBudget();renderRecipes();renderPrep()}
 renderAll();
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
